@@ -19,14 +19,20 @@ LangGraph is configured for workflow orchestration, and LangChain dependencies s
 
 ## Repository status
 
-This checkout contains project configuration and sample requirements. The application source, chat interface, and MCP server implementation are pending, so there is currently no runnable assistant in this checkout.
+The assistant runs locally through LangGraph Studio or as a command-line demo. It reads the sample login requirements and loads the test-data tools from the local MCP server.
 
 | Path | Contents |
 | --- | --- |
-| [`documents/`](documents/) | Sample requirements, including the ShopSphere software requirements specification and a standalone login requirements document. |
-| [`langgraph.json`](langgraph.json) | Declares the planned `agent` and `agentic-rag` graph entry points and the local `.env` file. |
+| [`documents/login-requirements.txt`](documents/login-requirements.txt) | Sample login requirements used by the assistant. |
+| [`langgraph.json`](langgraph.json) | Registers the `qa-assistant` graph and loads the local `.env` file. |
 | [`tsconfig.mcp.json`](tsconfig.mcp.json) | TypeScript configuration for MCP server sources. |
 | [`package.json`](package.json) | Node.js dependencies for LangChain, LangGraph, Google Generative AI, Ollama, and MCP integration. |
+
+## Run locally
+
+Install dependencies with `npm ci`, set `GOOGLE_API_KEY` in `.env`, and start Ollama with the `nomic-embed-text` model available (`ollama pull nomic-embed-text`).
+
+From the project root, run `npx langgraphjs dev` and select **qa-assistant** in Studio. To run the command-line demo instead, use `node --import tsx src/qa-assistant.ts`.
 
 ## Example prompts
 

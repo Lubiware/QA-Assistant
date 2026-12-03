@@ -10,5 +10,5 @@
         "strict": false,
         "types": ["node"]
     },
-    "include": ["mcp servers/**/*.ts"]
+    "include": ["mcp-servers/**/*.ts"]
 }
